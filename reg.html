@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScolarPortal | Register</title>
+    <style>
+        /* --- COPYING YOUR EXACT HOME.HTML STYLES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f7f9;
+            display: flex; 
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #003366;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-logo {
+            padding: 0 20px 30px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo img { height: 40px; width: auto; }
+        .sidebar-logo h1 { font-size: 1.2rem; letter-spacing: 1px; }
+
+        .nav-menu { flex: 1; }
+
+        .nav-item {
+            padding: 15px 25px;
+            display: block;
+            color: #d1d9e0;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: #002244;
+            color: white;
+            border-left: 4px solid #00aaff;
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            padding: 15px 25px;
+            color: #ff9999;
+            text-decoration: none;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .header-bar {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+        }
+
+        .header-bar h2 { color: #003366; font-size: 1.8rem; margin-bottom: 5px; }
+
+        .user-info-row { display: flex; align-items: center; gap: 10px; font-size: 1rem; color: #555; }
+
+        .course-badge {
+            background-color: #00aaff;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* --- REGISTER SPECIFIC STYLES (TABLE) --- */
+        .schedule-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .schedule-card h3 { margin-bottom: 20px; color: #003366; text-transform: uppercase; font-size: 1rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background-color: #f8f9fa;
+            color: #003366;
+            padding: 12px;
+            border-bottom: 2px solid #00aaff;
+            font-size: 0.9rem;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        .room-tag {
+            background: #e3f2fd;
+            color: #003366;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .no-data-msg {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .enroll-link {
+            color: #00aaff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <img src="logo.png" alt="Logo">
+            <h1>ScolarPortal</h1>
+        </div>
+        <nav class="nav-menu">
+            <a href="home.html" class="nav-item">Dashboard</a>
+            <a class="nav-item">Profile</a> <a href="home.html" class="nav-item">Courses</a>
+            <a href="register.html" class="nav-item active">Register</a>
+            <a href="transcript.html" class="nav-item">Transcript</a>
+        </nav>
+        <a href="index.html" class="logout-btn">Logout System</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-bar">
+            <h2>Course Registration & Schedule</h2>
+            <div class="user-info-row">
+                <span>Student ID: <span id="displayID" style="font-weight:bold; color:#003366;">Loading...</span></span>
+                <span id="displayCourse" class="course-badge">Course</span>
+            </div>
+        </div>
+
+        <div class="schedule-card">
+            <h3>Official Class Schedule</h3>
+            <div id="scheduleContainer">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Database of Course Details
+        const scheduleData = {
+            'IT 101': { name: 'Networking 1', time: 'M/W 08:00AM-10:00AM', building: 'TAM', room: '503' },
+            'IT 102': { name: 'Web Systems', time: 'T/TH 10:30AM-12:30PM', building: 'LB', room: '201' },
+            'IT 103': { name: 'Database Mgmt', time: 'F 01:00PM-04:00PM', building: 'TAM', room: '302' },
+            'EMC 101': { name: '2D Animation', time: 'M/W 01:00PM-04:00PM', building: 'C', room: '402' },
+            'EMC 102': { name: 'Game Design', time: 'T/TH 08:00AM-11:00AM', building: 'IT', room: 'Tower A' },
+            'EMC 103': { name: 'Digital Imaging', time: 'F 09:00AM-12:00PM', building: 'C', room: '101' },
+            'CS 101': { name: 'Algorithms', time: 'M/W 09:00AM-12:00PM', building: 'TAM', room: '301' },
+            'CS 102': { name: 'Data Structures', time: 'T/TH 01:00PM-03:00PM', building: 'LB', room: '405' },
+            'CS 103': { name: 'Discrete Math', time: 'F 02:00PM-05:00PM', building: 'TAM', room: '202' }
+        };
+
+        window.onload = function() {
+            // 1. Load User Info Header (Same as home.html)
+            const savedID = localStorage.getItem('user_id') || "00-0000";
+            const savedCourse = localStorage.getItem('user_course') || "No Course Set";
+            document.getElementById('displayID').innerText = savedID;
+            document.getElementById('displayCourse').innerText = savedCourse;
+
+            // 2. Load Enrolled Courses from LocalStorage
+            const enrolled = JSON.parse(localStorage.getItem('enrolled_list')) || [];
+            const container = document.getElementById('scheduleContainer');
+
+            if (enrolled.length === 0) {
+                container.innerHTML = `
+                    <div class="no-data-msg">
+                        <p>You haven't enrolled in any courses yet.</p>
+                        <a href="home.html" class="enroll-link">Go to Dashboard to select courses</a>
+                    </div>
+                `;
+            } else {
+                let tableHTML = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Subject</th>
+                                <th>Time Schedule</th>
+                                <th>Room/Building</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                enrolled.forEach(code => {
+                    const info = scheduleData[code] || { name: 'Unknown', time: 'TBA', building: 'TBA', room: 'TBA' };
+                    tableHTML += `
+                        <tr>
+                            <td><strong>${code}</strong></td>
+                            <td>${info.name}</td>
+                            <td>${info.time}</td>
+                            <td><span class="room-tag">${info.building}${info.room}</span></td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table>`;
+                container.innerHTML = tableHTML;
+            }
+        };
+    </script>
+</body>
+</html>

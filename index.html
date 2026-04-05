@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScolarPortal | Login</title>
+    <style>
+        /* ... (previous styles remain the same) ... */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .navbar {
+            background-color: #003366;
+            color: white;
+            padding: 0.6rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .nav-brand img {
+            height: 35px;
+            width: auto;
+            border-radius: 4px;
+        }
+        .navbar h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .navbar span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background: white;
+            padding: 45px 50px;
+            width: 400px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-top: 6px solid #003366;
+        }
+        .login-card h2 {
+            color: #003366;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 1.6rem;
+        }
+        .login-card p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd0d5;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: white;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #003366;
+            background-color: #f9fbff;
+        }
+        .login-btn {
+            width: 100%;
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-weight: bold;
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+        .login-btn:hover {
+            background-color: #002244;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-brand">
+            <img src="logo.png" alt="Portal Logo">
+            <h1>ScolarPortal</h1>
+        </div>
+        <span>Edu-Tech Systems</span>
+    </div>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Sign In</h2>
+            <p>Please enter your student credentials.</p>
+            <div class="form-group">
+                <label for="studentID">Student ID</label>
+                <input type="text" id="studentID" placeholder="2026-XXXXX">
+            </div>
+            
+            <div class="form-group">
+                <label for="studentCourse">Academic Program</label>
+                <select id="studentCourse">
+                    <option value="BS EMC">Entertainment & Multimedia Computing</option>
+                    <option value="BS IT">Information Technology</option>
+                    <option value="BS CS">Computer Science</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••">
+            </div>
+            <button class="login-btn" onclick="saveID()">Login</button>
+        </div>
+    </div>
+
+    <script>
+        function saveID() {
+            var idInput = document.getElementById('studentID').value;
+            var courseInput = document.getElementById('studentCourse').value;
+
+            // Save ID
+            if (idInput.trim() !== "") {
+                localStorage.setItem('user_id', idInput);
+            } else {
+                localStorage.setItem('user_id', "Guest User");
+            }
+
+            // Save Course
+            localStorage.setItem('user_course', courseInput);
+            
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>
